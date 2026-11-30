@@ -5,11 +5,11 @@
   const items = [["Maqueta", ""], ["Títulos", "seleccion/"], ["Títulos 2", "seleccion2/"], ["Títulos 3", "seleccion3/"], ["Vista 3D", "libros/"], ["Pósters", "posters/"], ["Pósters 2", "posters2/"]];
   const on = r => r ? rel.startsWith(r) : (rel === "" || rel === "index.html");
   const st = document.createElement("style");
-  st.textContent = `@font-face { font-family: Grinder; src: local("MB-RealGrinder"), url(${base}p/MB-Real_Grinder.ttf); }
+  st.textContent = `@font-face { font-family: OldeEnglish; src: url(${base}p/olde_english.ttf); }
   .wnav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 10000; pointer-events: none; font: 10px/1 Helvetica, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
   .wnav a { pointer-events: auto; text-decoration: none; color: #777; }
   .wnav a:hover, .wnav a.on { color: #d8b45a; }
-  .wnav .wlogo { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font: 20px Grinder, serif; letter-spacing: .04em; color: #ebe1cd; opacity: .85; text-transform: none; white-space: nowrap; }
+  .wnav .wlogo { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font: 18px OldeEnglish, serif; letter-spacing: .04em; color: #ebe1cd; opacity: .85; text-transform: none; white-space: nowrap; }
   .wnav .wlogo:hover { opacity: 1; color: #ebe1cd; }
   .wnav .wlinks { position: absolute; top: 27px; left: 28px; display: flex; gap: 22px; }
   @media (max-width: 760px) { .wnav .wlinks { top: 52px; left: 0; right: 0; justify-content: center; } .wnav { height: 70px; } }`;
