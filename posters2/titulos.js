@@ -1,0 +1,1 @@
+const TITULOS = [{"slug": "olde-english", "n": "Olde English, 2006", "a": "OldeEnglish.ttf"}, {"slug": "mb-lords-of-evil", "n": "MB Lords Of Evil, 2010", "a": "MB-LordsOfEvil.ttf"}, {"slug": "jsl-blackletter", "n": "JSL Blackletter, pre-2005", "a": "JBLACK.TTF"}, {"slug": "kraut-type-a-fuck", "n": "Kraut-type-a-fuck, pre-2005", "a": "kraut____typefuck11.ttf"}];
