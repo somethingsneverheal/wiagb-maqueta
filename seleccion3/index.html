@@ -40,7 +40,7 @@
 <body>
 <div id="card"><div class="gold"><i id="oro"></i></div></div>
 <div class="bar"><button id="prev">←</button><div id="ley"></div><button id="next">→</button></div>
-<div class="hint">LAS 5 DE LA HOJA · MISMO ORDEN Y NÚMERO</div>
+<div class="hint">LAS 4 DE LA HOJA · MISMO ORDEN Y NÚMERO</div>
 <script src="../seleccion/data.js"></script>
 <script>
 // Resultado final de la votación (cerrada el 18/11/2026, 20 personas)
@@ -49,7 +49,7 @@ const VOTOS = { "Old London": 12, "Chomsky": 9, "Deicide Remain": 7, "Disgrowl C
   "MB-Gothic Dawn": 2, "MB-Forever Raw": 2, "MB Graveyard Designs": 2 };
 const corto = n => n.replace(/, .*/, "");
 // las 7 de la hoja final del 27/11, en el mismo orden y con el mismo número (de más vieja a más nueva, Impact la última)
-const ORDEN = ["jsl-blackletter", "old_london", "olde-english", "mb_gothic_dawn", "mb_lords_of_evil"];
+const ORDEN = ["jsl-blackletter", "olde-english", "mb_gothic_dawn", "mb_lords_of_evil"];
 const L = ORDEN.map(s => FONTS.find(f => f.slug === s));
 let i = 0;
 const card = document.getElementById("card"), oro = document.getElementById("oro");
