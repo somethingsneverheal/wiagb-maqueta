@@ -46,7 +46,7 @@
 <div id="grid"></div>
 <div class="bar"><div id="cols">COLUMNAS <input id="rango" type="range" min="1" max="6" step="1"> <b id="nc"></b></div>
 <div class="fila"><button id="prev">←</button><div id="ley"></div><button id="next">→</button></div></div>
-<script src="titulos.js?v=1796005555"></script>
+<script src="titulos.js?v=1796040203"></script>
 <script>
 // mismo orden y votos que la página de Títulos (votación cerrada el 18/11/2026, 20 personas)
 const VOTOS = { "Old London": 12, "Chomsky": 9, "Deicide Remain": 7, "Disgrowl Carnage": 5,
@@ -56,7 +56,7 @@ const INFO = "JETAIMEPOURTOUJOURS · BOOK LAUNCH · 20 OCTOBER · 18-21H · TERR
 const FOTOS = 20;
 const corto = n => n.replace(/, .*/, "");
 // las 7 de la hoja final del 27/11, mismo orden y número que Títulos 2
-// las 4 góticas finales de Títulos 3 (30/11), mismo orden
+// las góticas finales de Títulos 3 (30/11), mismo orden
 const L = TITULOS;
 // proporción de cada título para que la caja mida lo mismo que la imagen
 const R = {}; L.forEach(f => { const im = new Image(); im.onload = () => { R[f.slug] = im.width / im.height; if (f === L[i]) render(); }; im.src = `t/${f.slug}.png`; });
