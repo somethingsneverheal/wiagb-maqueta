@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHO IS A GOOD BOY ? · final</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WHO IS A GOOD BOY ? · final">
+<meta property="og:description" content="El libro en 3D con el título en Olde English.">
+<meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/final/">
+<meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* el mismo libro de Vista 3D (tapa 237 × 335 mm, lomo 6 mm), solo uno y más grande */
+  :root { --h: min(76vh, calc(60vw * 335 / 237)); --w: calc(var(--h) * 237 / 335); --d: calc(var(--w) * 6 / 237); }
+  @media (max-width: 760px) { :root { --h: min(66vh, calc(82vw * 335 / 237)); } }
+  html, body { margin: 0; height: 100%; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .escena { height: 100%; box-sizing: border-box; padding-top: 70px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  figure { margin: 0; perspective: 1600px; }
+  .libro { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
+  .cara { position: absolute; top: 0; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-position: center; background-size: cover; background-repeat: no-repeat; }
+  .delante, .detras { width: var(--w); height: var(--h); }
+  .delante { background-image: url(../libros/foto.jpg); transform: translateZ(calc(var(--d) / 2)); }
+  .detras { background-image: url(../libros/contra.jpg); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .lomo, .canto { width: var(--d); height: var(--h); left: calc(50% - var(--d) / 2); }
+  .lomo { background-image: url(../libros/lomo.jpg); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .canto { background-image: repeating-linear-gradient(90deg, #e9e5dc 0 1px, #cfcac0 1px 2px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+  .arriba, .abajo { width: var(--w); height: var(--d); top: calc(50% - var(--d) / 2); background-image: repeating-linear-gradient(0deg, #e9e5dc 0 1px, #cfcac0 1px 2px); }
+  .arriba { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+  .abajo { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+  /* dorado de Vista 3D, con la máscara del título en Olde English de la maqueta */
+  .gold { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 1.2px .6px rgba(0,0,0,.75)) drop-shadow(0 -.6px 0 rgba(255,240,190,.55)); }
+  .gold i { position: absolute; inset: 0; -webkit-mask: url(../p/titulo_grande.png) center/100% 100% no-repeat; mask: url(../p/titulo_grande.png) center/100% 100% no-repeat;
+            background: linear-gradient(170deg, #b8892f 0%, #cda852 30%, #f3dc9a 42%, #fffbe6 50%, #f3dc9a 58%, #cda852 70%, #b8892f 100%);
+            background-size: 100% 250%; animation: brillo 4.5s ease-in-out infinite alternate; }
+  @keyframes brillo { from { background-position: 0 0; } to { background-position: 0 100%; } }
+</style></head><body>
+<div class="escena" id="escena"><figure><div class="libro"><div class="cara delante"><div class="gold"><i></i></div></div><div class="cara detras"></div><div class="cara lomo"></div><div class="cara canto"></div><div class="cara arriba"></div><div class="cara abajo"></div></div></figure></div>
+<script src="../nav.js"></script>
+<script>
+// Interacción de Vista 3D para un solo libro: se inclina hacia el ratón si pasas cerca; arrastrando con clic (o el dedo)
+// lo giras entero y se queda en esa posición (doble clic lo vuelve de frente). Todo suavizado.
+const ini = +(location.hash.match(/ry=(-?\d+)/) || [])[1] || -20;  // #ry=180 abre mirando la contra
+const b = { el: document.querySelector(".libro"), by: ini, bx: 0, ry: ini, rx: 0, vy: 0, vx: 0 };
+const fig = b.el.parentElement;
+const lim = (v, a) => Math.max(-a, Math.min(a, v));
+let mx = -1e4, my = -1e4, drag = false;
+addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  mx = e.clientX; my = e.clientY;
+  if (!drag) return;
+  const dy = (e.clientX - drag.x) * .45, dx = -(e.clientY - drag.y) * .3;
+  b.by += dy; b.bx = lim(b.bx + dx, 60); b.vy = dy; b.vx = dx; drag.x = e.clientX; drag.y = e.clientY;
+});
+fig.addEventListener("pointerdown", e => { if (e.pointerType === "touch") return; drag = { x: e.clientX, y: e.clientY }; b.vy = b.vx = 0; fig.setPointerCapture(e.pointerId); fig.style.cursor = "grabbing"; });
+fig.addEventListener("pointerup", () => { drag = false; fig.style.cursor = "grab"; });
+fig.addEventListener("pointercancel", () => { drag = false; });
+fig.addEventListener("dblclick", () => { b.by = ini; b.bx = 0; b.vy = b.vx = 0; });
+fig.style.cursor = "grab";
+addEventListener("pointerleave", () => { mx = my = -1e4; });
+(function anim() {
+  if (!drag && (Math.abs(b.vy) > .01 || Math.abs(b.vx) > .01)) { b.by += b.vy; b.bx = lim(b.bx + b.vx, 60); b.vy *= .93; b.vx *= .9; }  // inercia al soltar
+  const r = fig.getBoundingClientRect(), h = b.el.offsetHeight, cx = r.left + r.width / 2, cy = r.top + h / 2;
+  const nx = (mx - cx) / (r.width / 2), ny = (my - cy) / (h / 2), w = Math.max(0, 1 - Math.hypot(nx * .7, ny * .5) / 1.9);  // cerca = 1, lejos = 0
+  const ty = b.by + lim(nx, 1.4) * 130 * w, tx = b.bx - lim(ny, 1.2) * 22 * w, k = drag ? .3 : .045;
+  b.ry += (ty - b.ry) * k; b.rx += (tx - b.rx) * k;
+  b.el.style.transform = `rotateX(${b.rx.toFixed(2)}deg) rotateY(${b.ry.toFixed(2)}deg)`;
+  requestAnimationFrame(anim);
+})();
+if ("ontouchstart" in window) {
+  // Dedo (como el libro del centro en Vista 3D): lo giras con inercia; arriba-abajo poco y con tope suave, al soltar vuelve
+  const esc = document.getElementById("escena");
+  let ultX = 0, ultY = 0, vert = 0;
+  esc.addEventListener("touchstart", e => { const t = e.touches[0]; ultX = t.clientX; ultY = t.clientY; vert = 0; drag = true; b.vy = b.vx = 0; }, { passive: true });
+  esc.addEventListener("touchmove", e => {
+    e.preventDefault(); const t = e.touches[0], d = (t.clientX - ultX) * .6;
+    b.by += d; b.vy = d; ultX = t.clientX;
+    vert += t.clientY - ultY; ultY = t.clientY; b.bx = -28 * Math.tanh(vert / 120); b.vx = 0;
+  }, { passive: false });
+  esc.addEventListener("touchend", () => { drag = false; b.bx = 0; });
+  b.by = b.ry = 0;  // de frente
+}
+</script></body></html>
