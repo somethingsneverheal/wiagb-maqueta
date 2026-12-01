@@ -2,7 +2,7 @@
 (() => {
   const base = document.currentScript.src.replace(/nav\.js.*$/, "");
   const rel = location.href.split(/[?#]/)[0].replace(base, "");
-  const items = [["Maqueta", ""], ["Títulos", "seleccion/"], ["Títulos 2", "seleccion2/"], ["Títulos 3", "seleccion3/"], ["Vista 3D", "libros/"], ["Pósters", "posters/"], ["Pósters 2", "posters2/"], ["Final", "final/"]];
+  const items = [["Maqueta", ""], ["Títulos", "seleccion/"], ["Títulos 2", "seleccion2/"], ["Títulos 3", "seleccion3/"], ["Pósters", "posters/"], ["Pósters 2", "posters2/"], ["Final", "final/"]];
   const on = r => r ? rel.startsWith(r) : (rel === "" || rel === "index.html");
   const st = document.createElement("style");
   st.textContent = `@font-face { font-family: OldeEnglish; src: url(${base}p/olde_english.ttf); }
