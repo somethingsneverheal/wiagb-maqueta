@@ -15,40 +15,77 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
   * { box-sizing: border-box; }
-  html { overflow-y: scroll; }
-  body { margin: 0; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; padding: 104px 20px 60px;
+  /* la barra de scroll vertical siempre puesta: al cambiar de columnas el ancho no salta y nunca sale barra horizontal */
+  html { overflow-x: hidden; overflow-y: scroll; }
+  body { margin: 0; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; padding: 84px 20px 150px;
          user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  @media (max-width: 760px) { body { padding: 124px 10px 40px; } }
-  /* los 8 pósters A3 apaisados, en el orden de la hoja del 30/11 */
-  #grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1800px; margin: 0 auto; }
-  @media (max-width: 760px) { #grid { grid-template-columns: 1fr; gap: 8px; } }
+  @media (max-width: 760px) { body { padding: 96px 10px 150px; } }
+  /* los 8 pósters A3 apaisados, en el orden de la hoja del 30/11; columnas según el slider (ver cuadricula() abajo) */
+  #grid { display: grid; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); gap: var(--g, 14px); max-width: var(--mw, 1800px); margin: 0 auto; }
   /* las dos versiones del título una encima de otra: cambiar es instantáneo y el scroll no se mueve */
   .p { position: relative; aspect-ratio: 2000 / 1414; background: #141210; cursor: pointer; }
-  .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
-  .p img { visibility: hidden; }
+  .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; visibility: hidden; }
   body[data-v="f"] img.f, body[data-v="j"] img.j { visibility: visible; }
-  /* etiqueta fija con la versión que se ve */
-  #ver { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 20; background: #000; padding: 4px 12px;
-         font-size: 10px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: #777; }
-  #ver b { color: #d8b45a; font-weight: normal; margin-right: 10px; }
-  @media (max-width: 760px) { #ver { top: 90px; } }
+  /* barra fija abajo, la de Pósters: columnas, flechas y versión que se ve */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px; align-items: center;
+         padding: 22px 10px 16px; background: linear-gradient(transparent, #000 35%); }
+  .fila { display: flex; gap: 18px; align-items: center; }
+  #cols { display: flex; gap: 6px; align-items: center; font-size: 10px; letter-spacing: .12em; }
+  #cols input { width: 190px; accent-color: #d8b45a; cursor: pointer; }
+  #cols b { color: #d8b45a; font-weight: normal; min-width: 1em; }
+  button { background: #000; border: 1px solid #555; color: #ddd; padding: 7px 16px; cursor: pointer; font: inherit; letter-spacing: .08em; }
+  button:hover { border-color: #ddd; }
+  #ley { min-width: 230px; text-align: center; letter-spacing: .08em; text-transform: uppercase; }
+  #ley b { display: block; color: #d8b45a; font-weight: normal; font-size: 14px; margin-bottom: 3px; }
 </style>
 </head>
 <body data-v="j">
-<div id="ver"><b>Ajuste de Jeric</b>← → para cambiar</div>
 <div id="grid"></div>
+<div class="bar"><div id="cols">COLUMNAS <input id="rango" type="range" min="1" max="6" step="1"> <b id="nc"></b></div>
+<div class="fila"><button id="prev">←</button><div id="ley"></div><button id="next">→</button></div></div>
 <script>
-// f/ = fuente tal cual (OldeEnglish.ttf sin ajustes),
-// p/ = ajuste de Jeric; se cargan las 16 desde el principio
+// f/ = fuente tal cual (OldeEnglish.ttf sin ajustes), p/ = ajuste de Jeric; se cargan las 16 desde el principio
+const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"];
 const grid = document.getElementById("grid");
-grid.innerHTML = ["01", "10", "20", "19", "02", "04", "06", "11"].map(n =>
+grid.innerHTML = FOTOS.map(n =>
   `<div class="p"><img class="f" src="f/${n}.jpg" alt="Póster ${n}, fuente tal cual" draggable="false"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"></div>`).join("");
 const VERS = [["f", "Fuente tal cual"], ["j", "Ajuste de Jeric"]];
-let v = 1;
-const cambiar = d => { v = (v + d + VERS.length) % VERS.length; document.body.dataset.v = VERS[v][0]; document.querySelector("#ver b").textContent = VERS[v][1]; };
-addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); cambiar(e.key === "ArrowRight" ? 1 : -1); } });
-grid.addEventListener("click", e => { if (e.target.closest(".p")) cambiar(1); });
+let i = 1;
+function render() {
+  document.body.dataset.v = VERS[i][0];
+  document.getElementById("ley").innerHTML = `<b>${VERS[i][1]}</b><span>${i + 1} de ${VERS.length}</span>`;
+}
+const mover = d => { i = (i + d + VERS.length) % VERS.length; render(); };
+document.getElementById("prev").onclick = () => mover(-1);
+document.getElementById("next").onclick = () => mover(1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
+grid.addEventListener("click", e => { if (e.target.closest(".p")) mover(1); });
+// deslizar a los lados también cambia (en vertical se sigue pudiendo bajar por la cuadrícula)
+let x0 = null, y0 = 0;
+addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+addEventListener("touchend", e => {
+  if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1);
+});
+// columnas con el slider, igual que Pósters (1 a 5; en móvil hasta 4; el último paso encuadra todos en la pantalla). Si 8 no se reparte justo, se quitan los últimos para que no quede ninguno suelto
+const rango = document.getElementById("rango");
+rango.max = innerWidth < 760 ? 4 : 5;
+let c = Math.min(+localStorage.getItem("wiagb_posters_final_cols") || (innerWidth < 760 ? 1 : 2), +rango.max);
+rango.value = c;
+function cuadricula() {
+  const g = innerWidth < 760 ? 8 : 14, cs = getComputedStyle(document.body);
+  const H = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  grid.style.setProperty("--c", c); grid.style.setProperty("--g", g + "px");
+  const n = Math.floor(FOTOS.length / c) * c, filas = c == rango.max ? n / c : 1;   // una fila nunca más alta que la pantalla; en el último paso, todas
+  grid.style.setProperty("--mw", Math.min(1800, c * (H - 4 - g * (filas - 1)) / filas * 420 / 297 + g * (c - 1)) + "px");
+  [...grid.children].forEach((p, k) => p.hidden = k >= n);
+  document.getElementById("nc").textContent = c;
+}
+rango.addEventListener("input", () => { if (+rango.value === c) return; c = +rango.value; localStorage.setItem("wiagb_posters_final_cols", c); cuadricula(); });
+addEventListener("resize", cuadricula);
+cuadricula();
 for (const ev of ["contextmenu", "dragstart"]) addEventListener(ev, e => e.preventDefault());
+render();
 </script>
 <script src="../nav.js?v=5"></script>
 </body>
