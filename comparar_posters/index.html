@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · comparar pósters">
-<meta property="og:description" content="Los 8 pósters lado a lado, con la versión del título que elijas en cada columna.">
+<meta property="og:description" content="Los 8 pósters lado a lado: mi versión (doble espacio) y ajuste de Jeric.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/comparar_posters/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -19,65 +19,44 @@
   body { margin: 0; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; padding: 84px 20px 60px;
          user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   @media (max-width: 760px) { body { padding: 96px 6px 40px; } }
-  /* dos columnas fijas: izquierda fuente tal cual, derecha ajuste de Jeric; cada fila es el mismo póster */
-  .cab, #grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1800px; margin: 0 auto; }
+  /* dos columnas fijas: izquierda mi versión (doble espacio), derecha ajuste de Jeric; cada fila es el mismo póster */
+  .cab, #grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1800px; margin: 0 auto; }
   @media (max-width: 760px) { .cab, #grid { gap: 6px; } }
   /* cabecera dorada que se queda arriba al bajar */
   .cab { position: sticky; top: 84px; z-index: 5; background: #000; padding: 10px 0; text-align: center;
          color: #d8b45a; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
   @media (max-width: 760px) { .cab { top: 96px; font-size: 9px; letter-spacing: .1em; } }
-  /* desplegable de cada columna, en dorado sobre negro */
-  .cab select { justify-self: center; width: 100%; max-width: 280px; background: #000; color: #d8b45a; border: 1px solid #555; padding: 4px 8px; cursor: pointer;
-                font: inherit; letter-spacing: inherit; text-transform: uppercase; text-align: center; }
-  .cab select:hover { border-color: #d8b45a; }
-  @media (max-width: 760px) { .cab select { letter-spacing: 0; padding: 4px 2px; } }
   #grid img { display: block; width: 100%; aspect-ratio: 2000 / 1414; background: #141210; cursor: zoom-in; -webkit-user-drag: none; }
   /* un póster a pantalla completa (sobre todo para el móvil): ← → o deslizar cambia de versión */
   #vista { position: fixed; inset: 0; z-index: 20000; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
   #vista[hidden] { display: none; }
   #vista .marco { position: relative; width: min(100vw, calc((100vh - 120px) * 2000 / 1414)); aspect-ratio: 2000 / 1414; }
   #vista .marco img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
-  #vista[data-v="0"] img.i1, #vista[data-v="1"] img.i0 { visibility: hidden; }
+  #vista[data-v="a"] img.j, #vista[data-v="j"] img.a { visibility: hidden; }
   #vista p { margin: 0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #777; text-align: center; }
   #vista p b { color: #d8b45a; font-weight: normal; font-size: 14px; display: block; margin-bottom: 4px; }
   #cerrar { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #ddd; font-size: 28px; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="cab"><select id="sel0" aria-label="Versión de la columna izquierda"></select><select id="sel1" aria-label="Versión de la columna derecha"></select></div>
+<div class="cab"><div>Mi versión (doble espacio)</div><div>Ajuste de Jeric</div></div>
 <div id="grid"></div>
-<div id="vista" hidden><button id="cerrar" aria-label="Cerrar">×</button><div class="marco"><img class="i0" alt="" draggable="false"><img class="i1" alt="" draggable="false"></div>
+<div id="vista" hidden><button id="cerrar" aria-label="Cerrar">×</button><div class="marco"><img class="a" alt="" draggable="false"><img class="j" alt="" draggable="false"></div>
 <p><b></b>← → o desliza para cambiar · toca × para cerrar</p></div>
 <script>
-// las imágenes de Pósters final, mismo orden (hoja del 30/11). Cada columna elige su versión con el desplegable de la cabecera.
-const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"];
-const VERS = [["a", "Mi versión (doble espacio)"], ["p", "Ajuste de Jeric"], ["s", "Jeric sin agrandar"]];
-const NOMBRE = Object.fromEntries(VERS), col = ["a", "p"];   // al abrir: izquierda la mía, derecha la de Jeric
-const src = (v, n) => `../posters_final/${v}/${n}.jpg`;
-const grid = document.getElementById("grid");
-grid.innerHTML = FOTOS.map(n => [0, 1].map(k => `<img data-n="${n}" data-k="${k}" draggable="false">`).join("")).join("");
-function pintar(k) {
-  document.getElementById("sel" + k).value = col[k];
-  for (const im of grid.querySelectorAll(`img[data-k="${k}"]`)) { im.src = src(col[k], im.dataset.n); im.alt = `Póster ${im.dataset.n}, ${NOMBRE[col[k]].toLowerCase()}`; }
-}
-[0, 1].forEach(k => {
-  const sel = document.getElementById("sel" + k);
-  sel.innerHTML = VERS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-  sel.onchange = () => { col[k] = sel.value; pintar(k); };
-  pintar(k);
-});
-// las 24 en caché desde el principio, para que cambiar de versión sea instantáneo
-addEventListener("load", () => VERS.forEach(([v]) => FOTOS.forEach(n => { new Image().src = src(v, n); })));
-// un póster a pantalla completa con las versiones de las dos columnas: ← →, deslizar o tocarlo cambia entre ellas
+// las imágenes de Pósters final: a/ = mi versión (doble espacio), p/ = ajuste de Jeric; mismo orden (hoja del 30/11)
+const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"], DIR = { a: "../posters_final/a/", j: "../posters_final/p/" };
+const NOMBRE = { a: "Mi versión (doble espacio)", j: "Ajuste de Jeric" };
+document.getElementById("grid").innerHTML = FOTOS.map(n => ["a", "j"].map(v =>
+  `<img src="${DIR[v]}${n}.jpg" data-n="${n}" data-v="${v}" alt="Póster ${n}, ${NOMBRE[v].toLowerCase()}" draggable="false">`).join("")).join("");
 const vista = document.getElementById("vista");
-let ver = 0;
-const mostrar = k => { ver = k; vista.dataset.v = k; vista.querySelector("p b").textContent = NOMBRE[col[k]]; };
-grid.addEventListener("click", e => {
+const ver = v => { vista.dataset.v = v; vista.querySelector("p b").textContent = NOMBRE[v]; };
+const cambiar = () => ver(vista.dataset.v === "a" ? "j" : "a");
+document.getElementById("grid").addEventListener("click", e => {
   const im = e.target.closest("img"); if (!im) return;
-  [0, 1].forEach(k => vista.querySelector(".i" + k).src = src(col[k], im.dataset.n));
-  mostrar(+im.dataset.k); vista.hidden = false;
+  for (const v of ["a", "j"]) vista.querySelector("img." + v).src = DIR[v] + im.dataset.n + ".jpg";
+  ver(im.dataset.v); vista.hidden = false;
 });
-const cambiar = () => mostrar(1 - ver);
 vista.querySelector(".marco").addEventListener("click", cambiar);
 document.getElementById("cerrar").onclick = () => vista.hidden = true;
 addEventListener("keydown", e => {

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · pósters final">
-<meta property="og:description" content="Los 8 pósters: fuente tal cual y ajuste de Jeric.">
+<meta property="og:description" content="Los 8 pósters: mi versión (doble espacio) y ajuste de Jeric.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/posters_final/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
   /* las dos versiones del título una encima de otra: cambiar es instantáneo y el scroll no se mueve */
   .p { position: relative; aspect-ratio: 2000 / 1414; background: #141210; cursor: pointer; }
   .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; visibility: hidden; }
-  body[data-v="f"] img.f, body[data-v="j"] img.j { visibility: visible; }
+  body[data-v="a"] img.a, body[data-v="j"] img.j { visibility: visible; }
   /* barra fija abajo, la de Pósters: columnas, flechas y versión que se ve */
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px; align-items: center;
          padding: 22px 10px 16px; background: linear-gradient(transparent, #000 35%); }
@@ -44,12 +44,12 @@
 <div class="bar"><div id="cols">COLUMNAS <input id="rango" type="range" min="1" max="6" step="1"> <b id="nc"></b></div>
 <div class="fila"><button id="prev">←</button><div id="ley"></div><button id="next">→</button></div></div>
 <script>
-// f/ = fuente tal cual (OldeEnglish.ttf sin ajustes), p/ = ajuste de Jeric; se cargan las 16 desde el principio
+// a/ = mi versión (doble espacio, la que aprobó Edgar el 4/12), p/ = ajuste de Jeric; se cargan las 16 desde el principio
 const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"];
 const grid = document.getElementById("grid");
 grid.innerHTML = FOTOS.map(n =>
-  `<div class="p"><img class="f" src="f/${n}.jpg" alt="Póster ${n}, fuente tal cual" draggable="false"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"></div>`).join("");
-const VERS = [["f", "Fuente tal cual"], ["j", "Ajuste de Jeric"]];
+  `<div class="p"><img class="a" src="a/${n}.jpg" alt="Póster ${n}, mi versión (doble espacio)" draggable="false"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"></div>`).join("");
+const VERS = [["a", "Mi versión (doble espacio)"], ["j", "Ajuste de Jeric"]];
 let i = 1;
 function render() {
   document.body.dataset.v = VERS[i][0];
