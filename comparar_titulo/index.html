@@ -5,21 +5,21 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · comparar título">
-<meta property="og:description" content="El título con mi versión (doble espacio) y con el ajuste de Jeric, en el libro cerrado.">
+<meta property="og:description" content="El título con mi versión (doble espacio), con el ajuste de Jeric y con el ajuste de Jeric con doble espacio, en el libro cerrado.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/comparar_titulo/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  /* el libro de Final (tapa 235 × 335 mm, lomo 5 mm), dos lado a lado */
-  :root { --h: min(68vh, calc(30vw * 335 / 235)); --w: calc(var(--h) * 235 / 335); --d: calc(var(--w) * 5 / 235); }
+  /* el libro de Final (tapa 235 × 335 mm, lomo 5 mm), tres lado a lado */
+  :root { --h: min(64vh, calc(22vw * 335 / 235)); --w: calc(var(--h) * 235 / 335); --d: calc(var(--w) * 5 / 235); }
   @media (max-width: 760px) { :root { --h: min(56vh, calc(66vw * 335 / 235)); } }
   /* Móvil: carrusel propio (sin scroll nativo, que en iPhone deforma el 3D): el dedo pasa de libro y lo gira mientras arrastras */
   body.movil .escena { flex-wrap: nowrap; justify-content: flex-start; align-content: normal; gap: 6vw; padding: 70px 0 60px calc(50vw - var(--w) / 2); touch-action: none; will-change: transform; }
   body.movil figure { flex: none; width: var(--w); gap: 6vh; }
   body.movil .hint { bottom: 22px; padding: 0 16px; }
   html, body { margin: 0; height: 100%; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; }
-  .escena { height: 100%; box-sizing: border-box; padding-top: 70px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 5vh 8vw; touch-action: none; }
+  .escena { height: 100%; box-sizing: border-box; padding-top: 70px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 5vh 5vw; touch-action: none; }
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6vh; perspective: 1600px; }
   figcaption { text-align: center; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; color: #888; }
   figcaption b { display: block; color: #d8b45a; font-size: 15px; margin-bottom: 5px; }
@@ -48,7 +48,8 @@
 <script>
 // El libro de Final dos veces; solo cambia la máscara del título dorado.
 // titulo_doble.png: mi versión (doble espacio, aprobada por Edgar el 4/12) a su tamaño y posición reales en la cubierta.
-const LIBROS = [["titulo_doble.png?v=1", "Mi versión (doble espacio)", "Cubierta aprobada el 4/12"], ["titulo_grande.png?v=3", "Ajuste de Jeric", "Stamping final"]];
+// titulo_hibrido.png: las palabras de Jeric tal cual con los huecos de la mía, al largo y centro de la mía.
+const LIBROS = [["titulo_doble.png?v=1", "Mi versión (doble espacio)", "Cubierta aprobada el 4/12"], ["titulo_hibrido.png?v=1", "Ajuste de Jeric + doble espacio", "Sus palabras, mis huecos"], ["titulo_grande.png?v=3", "Ajuste de Jeric", "Stamping final"]];
 document.getElementById("escena").innerHTML = LIBROS.map(([m, n, d]) =>
   `<figure><div class="libro"><div class="cara delante"><div class="gold"><i style="-webkit-mask-image:url(../p/${m});mask-image:url(../p/${m})"></i></div></div><div class="cara detras"></div><div class="cara lomo"></div><div class="cara canto"></div><div class="cara arriba"></div><div class="cara abajo"></div></div><figcaption><b>${n}</b>${d}</figcaption></figure>`).join("");
 const libros = [...document.querySelectorAll(".libro")];
