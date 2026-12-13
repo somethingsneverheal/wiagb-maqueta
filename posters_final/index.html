@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · pósters final">
-<meta property="og:description" content="Los 8 pósters: ajuste de Jeric y fuente tal cual.">
+<meta property="og:description" content="Los 8 pósters: versión inicial, fuente tal cual y ajuste de Jeric.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/posters_final/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -25,7 +25,8 @@
   /* las dos versiones del título una encima de otra: cambiar es instantáneo y el scroll no se mueve */
   .p { position: relative; aspect-ratio: 2000 / 1414; background: #141210; cursor: pointer; }
   .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
-  body.f .p img.j, body:not(.f) .p img.f { visibility: hidden; }
+  .p img { visibility: hidden; }
+  body[data-v="a"] img.a, body[data-v="f"] img.f, body[data-v="j"] img.j { visibility: visible; }
   /* etiqueta fija con la versión que se ve */
   #ver { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 20; background: #000; padding: 4px 12px;
          font-size: 10px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: #777; }
@@ -33,18 +34,20 @@
   @media (max-width: 760px) { #ver { top: 90px; } }
 </style>
 </head>
-<body>
+<body data-v="j">
 <div id="ver"><b>Ajuste de Jeric</b>← → para cambiar</div>
 <div id="grid"></div>
 <script>
-// p/ = ajuste de Jeric, f/ = fuente tal cual (OldeEnglish.ttf sin ajustes); se cargan las 16 desde el principio
+// a/ = versión inicial de Fabián (doble espacio, aprobada por Edgar el 4/12), f/ = fuente tal cual (OldeEnglish.ttf sin ajustes),
+// p/ = ajuste de Jeric; se cargan las 24 desde el principio
 const grid = document.getElementById("grid");
 grid.innerHTML = ["01", "10", "20", "19", "02", "04", "06", "11"].map(n =>
-  `<div class="p"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"><img class="f" src="f/${n}.jpg" alt="Póster ${n}, fuente tal cual" draggable="false"></div>`).join("");
-const cambiar = () => { document.body.classList.toggle("f");
-  document.querySelector("#ver b").textContent = document.body.classList.contains("f") ? "Fuente tal cual" : "Ajuste de Jeric"; };
-addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); cambiar(); } });
-grid.addEventListener("click", e => { if (e.target.closest(".p")) cambiar(); });
+  `<div class="p"><img class="a" src="a/${n}.jpg" alt="Póster ${n}, versión inicial de Fabián" draggable="false"><img class="f" src="f/${n}.jpg" alt="Póster ${n}, fuente tal cual" draggable="false"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"></div>`).join("");
+const VERS = [["a", "Versión inicial de Fabián"], ["f", "Fuente tal cual"], ["j", "Ajuste de Jeric"]];
+let v = 2;
+const cambiar = d => { v = (v + d + 3) % 3; document.body.dataset.v = VERS[v][0]; document.querySelector("#ver b").textContent = VERS[v][1]; };
+addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); cambiar(e.key === "ArrowRight" ? 1 : -1); } });
+grid.addEventListener("click", e => { if (e.target.closest(".p")) cambiar(1); });
 for (const ev of ["contextmenu", "dragstart"]) addEventListener(ev, e => e.preventDefault());
 </script>
 <script src="../nav.js?v=4"></script>
