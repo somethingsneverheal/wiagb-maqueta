@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · comparar título">
-<meta property="og:description" content="El título con la fuente tal cual y con el ajuste de Jeric, en el libro cerrado.">
+<meta property="og:description" content="El título con mi versión (doble espacio) y con el ajuste de Jeric, en el libro cerrado.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/comparar_titulo/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -47,8 +47,8 @@
 <script src="../nav.js?v=6"></script>
 <script>
 // El libro de Final dos veces; solo cambia la máscara del título dorado.
-// titulo_fuente.png: OldeEnglish.ttf con un espacio, tracking 0 y sin ajustes, con el mismo largo y centro que el de Jeric.
-const LIBROS = [["titulo_fuente.png?v=1", "Fuente tal cual", "OldeEnglish.ttf sin ajustes"], ["titulo_grande.png?v=3", "Ajuste de Jeric", "Stamping final"]];
+// titulo_doble.png: mi versión (doble espacio, aprobada por Edgar el 4/12) a su tamaño y posición reales en la cubierta.
+const LIBROS = [["titulo_doble.png?v=1", "Mi versión (doble espacio)", "Cubierta aprobada el 4/12"], ["titulo_grande.png?v=3", "Ajuste de Jeric", "Stamping final"]];
 document.getElementById("escena").innerHTML = LIBROS.map(([m, n, d]) =>
   `<figure><div class="libro"><div class="cara delante"><div class="gold"><i style="-webkit-mask-image:url(../p/${m});mask-image:url(../p/${m})"></i></div></div><div class="cara detras"></div><div class="cara lomo"></div><div class="cara canto"></div><div class="cara arriba"></div><div class="cara abajo"></div></div><figcaption><b>${n}</b>${d}</figcaption></figure>`).join("");
 const libros = [...document.querySelectorAll(".libro")];
