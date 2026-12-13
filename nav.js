@@ -2,7 +2,7 @@
 (() => {
   const base = document.currentScript.src.replace(/nav\.js.*$/, "");
   const rel = location.href.split(/[?#]/)[0].replace(base, "");
-  const items = [["Maqueta", ""], ["Títulos", "seleccion/"], ["Títulos 2", "seleccion2/"], ["Títulos 3", "seleccion3/"], ["Pósters", "posters/"], ["Pósters 2", "posters2/"], ["Pósters final", "posters_final/"], ["Final", "final/"]];
+  const items = [["Maqueta", ""], ["Títulos", "seleccion/"], ["Títulos 2", "seleccion2/"], ["Títulos 3", "seleccion3/"], ["Pósters", "posters/"], ["Pósters 2", "posters2/"], ["Pósters final", "posters_final/"], ["Final", "final/"], ["Comparar título", "comparar_titulo/"]];
   const on = r => r ? rel.startsWith(r) : (rel === "" || rel === "index.html");
   const st = document.createElement("style");
   st.textContent = `@font-face { font-family: OldeEnglish; src: url(${base}p/olde_english.ttf); }
@@ -12,7 +12,7 @@
   .wnav .wlogo { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font: 18px OldeEnglish, serif; letter-spacing: .04em; color: #ebe1cd; opacity: .85; text-transform: none; white-space: nowrap; }
   .wnav .wlogo:hover { opacity: 1; color: #ebe1cd; }
   .wnav .wlinks { position: absolute; top: 27px; left: 28px; display: flex; gap: 16px; white-space: nowrap; }
-  @media (max-width: 1500px) { .wnav .wlinks { top: 52px; left: 0; right: 0; justify-content: center; flex-wrap: wrap; gap: 10px 14px; padding: 0 10px; } .wnav { height: 70px; } }`;
+  @media (max-width: 1800px) { .wnav .wlinks { top: 52px; left: 0; right: 0; justify-content: center; flex-wrap: wrap; gap: 10px 14px; padding: 0 10px; } .wnav { height: 70px; } }`;
   document.head.appendChild(st);
   const n = document.createElement("nav"); n.className = "wnav";
   n.innerHTML = `<a class="wlogo" href="${base}">WHO IS A GOOD BOY ?</a><div class="wlinks">` +
