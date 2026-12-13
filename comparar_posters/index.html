@@ -51,7 +51,7 @@
 <script>
 // las imágenes de Pósters final, mismo orden (hoja del 30/11). Cada columna elige su versión con el desplegable de la cabecera.
 const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"];
-const VERS = [["a", "Mi versión (doble espacio)"], ["f", "Fuente tal cual"], ["p", "Ajuste de Jeric"], ["s", "Jeric sin agrandar"]];
+const VERS = [["a", "Mi versión (doble espacio)"], ["p", "Ajuste de Jeric"], ["s", "Jeric sin agrandar"]];
 const NOMBRE = Object.fromEntries(VERS), col = ["a", "p"];   // al abrir: izquierda la mía, derecha la de Jeric
 const src = (v, n) => `../posters_final/${v}/${n}.jpg`;
 const grid = document.getElementById("grid");
@@ -66,7 +66,7 @@ function pintar(k) {
   sel.onchange = () => { col[k] = sel.value; pintar(k); };
   pintar(k);
 });
-// las 32 en caché desde el principio, para que cambiar de versión sea instantáneo
+// las 24 en caché desde el principio, para que cambiar de versión sea instantáneo
 addEventListener("load", () => VERS.forEach(([v]) => FOTOS.forEach(n => { new Image().src = src(v, n); })));
 // un póster a pantalla completa con las versiones de las dos columnas: ← →, deslizar o tocarlo cambia entre ellas
 const vista = document.getElementById("vista");
