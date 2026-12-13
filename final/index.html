@@ -11,26 +11,26 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  /* el mismo libro de Vista 3D (tapa 237 × 335 mm, lomo 6 mm), solo uno y más grande */
-  :root { --h: min(76vh, calc(60vw * 335 / 237)); --w: calc(var(--h) * 237 / 335); --d: calc(var(--w) * 6 / 237); }
-  @media (max-width: 760px) { :root { --h: min(66vh, calc(82vw * 335 / 237)); } }
+  /* el mismo libro de Vista 3D (tapa 235 × 335 mm, lomo 5 mm, medidas del PDF final), solo uno y más grande */
+  :root { --h: min(76vh, calc(60vw * 335 / 235)); --w: calc(var(--h) * 235 / 335); --d: calc(var(--w) * 5 / 235); }
+  @media (max-width: 760px) { :root { --h: min(66vh, calc(82vw * 335 / 235)); } }
   html, body { margin: 0; height: 100%; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; }
   .escena { height: 100%; box-sizing: border-box; padding-top: 70px; display: flex; align-items: center; justify-content: center; touch-action: none; }
   figure { margin: 0; perspective: 1600px; }
   .libro { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
   .cara { position: absolute; top: 0; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-position: center; background-size: cover; background-repeat: no-repeat; }
   .delante, .detras { width: var(--w); height: var(--h); }
-  .delante { background-image: url(../libros/foto.jpg); transform: translateZ(calc(var(--d) / 2)); }
-  .detras { background-image: url(../libros/contra.jpg); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .delante { background-image: url(../libros/foto.jpg?v=2); transform: translateZ(calc(var(--d) / 2)); }
+  .detras { background-image: url(../libros/contra.jpg?v=2); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
   .lomo, .canto { width: var(--d); height: var(--h); left: calc(50% - var(--d) / 2); }
-  .lomo { background-image: url(../libros/lomo.jpg); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .lomo { background-image: url(../libros/lomo.jpg?v=2); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
   .canto { background-image: repeating-linear-gradient(90deg, #e9e5dc 0 1px, #cfcac0 1px 2px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
   .arriba, .abajo { width: var(--w); height: var(--d); top: calc(50% - var(--d) / 2); background-image: repeating-linear-gradient(0deg, #e9e5dc 0 1px, #cfcac0 1px 2px); }
   .arriba { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
   .abajo { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
   /* dorado de Vista 3D, con la máscara del título en Olde English de la maqueta */
   .gold { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 1.2px .6px rgba(0,0,0,.75)) drop-shadow(0 -.6px 0 rgba(255,240,190,.55)); }
-  .gold i { position: absolute; inset: 0; -webkit-mask: url(../p/titulo_grande.png?v=2) center/100% 100% no-repeat; mask: url(../p/titulo_grande.png?v=2) center/100% 100% no-repeat;
+  .gold i { position: absolute; inset: 0; -webkit-mask: url(../p/titulo_grande.png?v=3) center/100% 100% no-repeat; mask: url(../p/titulo_grande.png?v=3) center/100% 100% no-repeat;
             background: linear-gradient(170deg, #b8892f 0%, #cda852 30%, #f3dc9a 42%, #fffbe6 50%, #f3dc9a 58%, #cda852 70%, #b8892f 100%);
             background-size: 100% 250%; animation: brillo 4.5s ease-in-out infinite alternate; }
   @keyframes brillo { from { background-position: 0 0; } to { background-position: 0 100%; } }

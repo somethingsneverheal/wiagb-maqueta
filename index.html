@@ -27,9 +27,9 @@
   .book { position: relative; width: calc(var(--w) * 2); height: var(--h); perspective: 3000px; cursor: pointer;
           transition: transform .8s, scale .8s; }
   .book.closed { transform: translateX(calc(var(--w) * -0.5)); }
-  .book.wideR { transform: translateX(calc(var(--w) * -0.443)); }
+  .book.wideR { transform: translateX(calc(var(--w) * -0.448)); }
   .book.back { transform: translateX(calc(var(--w) * 0.5)); }
-  .book.wideL { transform: translateX(calc(var(--w) * 0.443)); }
+  .book.wideL { transform: translateX(calc(var(--w) * 0.448)); }
   /* satinado: solo al girar, un destello estrecho cruza la hoja; screen solo suma luz, no lava el color de la foto */
   .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
     background: linear-gradient(var(--ga, 110deg), transparent calc(50% - var(--gw, 10%)), #fff 50%, transparent calc(50% + var(--gw, 10%))) 0 0/300% 100%;
@@ -43,12 +43,12 @@
           background: linear-gradient(90deg, #cfc8b8, #f0ebe0 50%, #bdb5a4); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .face { position: absolute; top: 0; left: 50%; width: var(--w); height: 100%; transform-origin: left center;
           background: #141210 center/cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .face.flap { width: calc(var(--w) * 210 / 237); background-size: auto 100%; background-position: left center; }
+  .face.flap { width: calc(var(--w) * 210.5 / 235); background-size: auto 100%; background-position: left center; }
   .face.flap.bk { background-position: right center; }
   /* título en stamping dorado con relieve: sombra abajo, brillo arriba, reflejo lento */
   .gold { position: absolute; inset: 0; pointer-events: none;
           filter: drop-shadow(0 1.2px .6px rgba(0,0,0,.75)) drop-shadow(0 -.6px 0 rgba(255,240,190,.55)); }
-  .gold i { position: absolute; inset: 0; -webkit-mask: url(p/titulo_grande.png?v=2) center/100% 100%; mask: url(p/titulo_grande.png?v=2) center/100% 100%;
+  .gold i { position: absolute; inset: 0; -webkit-mask: url(p/titulo_grande.png?v=3) center/100% 100%; mask: url(p/titulo_grande.png?v=3) center/100% 100%;
             background: linear-gradient(115deg, #6e4f17 0%, #b8892f 22%, #f6e3a1 45%, #c99a3c 57%, #7a5a1c 80%, #c4963d 100%);
             background-size: 100% 300%; animation: brillo 6s ease-in-out infinite alternate; }
   @keyframes brillo { from { background-position: 0 0; } to { background-position: 0 100%; } }
@@ -65,9 +65,9 @@
 <div class="bar">
   <button id="prev">←</button><span id="pg"></span><button id="next">→</button>
 </div>
-<div class="hint"><span id="como">CLIC EN LA PÁGINA O FLECHAS DEL TECLADO</span> · 68 PÁGINAS · 235 × 335 MM · SOLAPAS 210 MM</div>
+<div class="hint"><span id="como">CLIC EN LA PÁGINA O FLECHAS DEL TECLADO</span> · 68 PÁGINAS · 235 × 335 MM · SOLAPAS 210,5 MM · LOMO 5 MM</div>
 <script>
-const P = n => `p/${n}.jpg`;
+const P = n => `p/${n}.jpg?v=2`;
 const book = document.getElementById("book");
 const TILT = "rotateX(14deg) ";
 const BACK = " translateX(100%) rotateY(180deg)"; // la cara trasera ocupa el mismo sitio, girada
