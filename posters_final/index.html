@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHO IS A GOOD BOY ? · pósters final</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WHO IS A GOOD BOY ? · pósters final">
+<meta property="og:description" content="Los 8 pósters con el título de Jeric.">
+<meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/posters_final/">
+<meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; }
+  html { overflow-y: scroll; }
+  body { margin: 0; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; padding: 84px 20px 60px;
+         user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  @media (max-width: 760px) { body { padding: 96px 10px 40px; } }
+  /* los 8 pósters A3 apaisados con el título de Jeric, en el orden de la hoja del 30/11 */
+  #grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1800px; margin: 0 auto; }
+  @media (max-width: 760px) { #grid { grid-template-columns: 1fr; gap: 8px; } }
+  #grid img { display: block; width: 100%; aspect-ratio: 2000 / 1414; background: #141210; -webkit-user-drag: none; }
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<script>
+document.getElementById("grid").innerHTML = ["01", "10", "20", "19", "02", "04", "06", "11"]
+  .map(n => `<img src="p/${n}.jpg" alt="Póster ${n}" loading="lazy" draggable="false">`).join("");
+for (const ev of ["contextmenu", "dragstart"]) addEventListener(ev, e => e.preventDefault());
+</script>
+<script src="../nav.js?v=4"></script>
+</body>
+</html>
