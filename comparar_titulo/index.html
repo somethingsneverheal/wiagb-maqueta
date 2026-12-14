@@ -25,11 +25,38 @@
   figcaption b { display: block; color: #d8b45a; font-size: 15px; }
   .libro { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
   .cara { position: absolute; top: 0; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-position: center; background-size: cover; background-repeat: no-repeat; }
-  .delante, .detras { width: var(--w); height: var(--h); }
-  .delante { background-image: var(--foto); transform: translateZ(calc(var(--d) / 2)); }
-  .detras { background-image: var(--contra); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  /* Cada tapa es una pieza con su cara de fuera y la de dentro, y lleva colgada su solapa (como en la Maqueta): la tapa gira
+     sobre el lomo y la solapa sobre el canto, ±180°. Cerrado: solapas plegadas hacia dentro. Abierto: tapas y solapas desplegadas. */
+  .tapa, .solapa { position: absolute; top: 0; height: var(--h); transform-style: preserve-3d; transform-origin: 0 50%; transition: transform 1s; }
+  .tapa { left: 0; width: var(--w); }
+  .solapa { left: var(--w); width: calc(var(--w) * 210 / 235); }
+  .tapa .cara, .solapa .cara { width: 100%; height: 100%; }
+  .gira, .detras { transform: rotateY(180deg); }
+  .tapa.del { transform: translateZ(calc(var(--d) / 2)); }
+  .tapa.tra { transform: translateZ(calc(var(--d) / -2)); }
+  .del .solapa { transform: translateZ(-1px) rotateY(180deg); }
+  .tra .solapa { transform: translateZ(1px) rotateY(-180deg); }
+  body.abierto .tapa.del { transform: translateZ(calc(var(--d) / 2)) rotateY(-180deg); }
+  body.abierto .tapa.tra { transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); }
+  body.abierto .solapa { transform: rotateY(0deg); }
+  /* debajo de las tapas, la primera y la última página */
+  .pag { width: var(--w); height: var(--h); }
+  .p1 { background-image: url(../p/1.jpg?v=2); transform: translateZ(calc(var(--d) / 2 - 2px)); }
+  .p68 { background-image: url(../p/68.jpg?v=2); transform: rotateY(180deg) translateZ(calc(var(--d) / 2 - 2px)); }
+  /* abierto, cada libro ocupa casi tres anchos: se hacen más pequeños y se centra el pliego, que gira sobre su centro */
+  body.abierto { --h: min(46vh, calc(14.5vw * 335 / 235)); --w: calc(var(--h) * 235 / 335); --d: calc(var(--w) * 6 / 235); }
+  @media (max-width: 760px) { body.abierto { --h: min(46vh, calc(31vw * 335 / 235)); } }
+  body.abierto .libro { translate: calc(var(--w) * 1.9) 0; transform-origin: calc(var(--w) * -.45) 50%; }
+  body.abierto figure { width: calc(var(--w) * 2.9); align-items: flex-start; }
+  body.abierto figcaption { align-self: center; }
+  body.movil.abierto .escena { padding-left: calc(50vw - var(--w) * 1.45); }
+  .modo { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; z-index: 5; }
+  .modo button { background: none; border: 1px solid #555; color: #888; padding: 7px 16px; cursor: pointer; font: 10px Helvetica, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .modo button + button { border-left: none; }
+  .modo button.on { color: #d8b45a; border-color: #d8b45a; }
+  body.movil .modo { bottom: 62px; }
   .lomo, .canto { width: var(--d); height: var(--h); left: calc(50% - var(--d) / 2); }
-  .lomo { background-image: var(--lomo); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .lomo { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
   .canto { background-image: repeating-linear-gradient(90deg, #e9e5dc 0 1px, #cfcac0 1px 2px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
   .arriba, .abajo { width: var(--w); height: var(--d); top: calc(50% - var(--d) / 2); background-image: repeating-linear-gradient(0deg, #e9e5dc 0 1px, #cfcac0 1px 2px); }
   .arriba { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
@@ -45,14 +72,27 @@
   .hint { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; opacity: .45; font-size: 9px; letter-spacing: .1em; }
 </style></head><body>
 <div class="escena" id="escena"></div>
+<div class="modo"><button id="cerrado" class="on">Cerrado</button><button id="abierto">Abierto</button></div>
 <div class="hint"><span id="txt">PASA EL RATÓN CERCA DE UN LIBRO · ARRÁSTRALO PARA GIRARLO Y VER LA CONTRA · DOBLE CLIC LO VUELVE DE FRENTE</span></div>
 <script src="../nav.js?v=6"></script>
 <script>
 // El libro de Final dos veces con todo lo de la V4; solo cambia el encuadre de las fotos.
 // v4: las fotos como las puso Jeric. v4_fabian: cada foto centrada en su marco («Rellenar marco proporcionalmente»), mismo tamaño y alto.
 const LIBROS = [["v4", "Ajustes Jeric"], ["v4_fabian", "Ajustes Fabián"]];
-document.getElementById("escena").innerHTML = LIBROS.map(([v, n]) =>
-  `<figure><div class="libro" style="--foto:url(../libros/${v}/foto.jpg?v=1);--contra:url(../libros/${v}/contra.jpg?v=1);--lomo:url(../libros/${v}/lomo.jpg?v=1)"><div class="cara delante"><div class="gold"><i></i></div></div><div class="cara detras"></div><div class="cara lomo"><div class="gold"><i></i></div></div><div class="cara canto"></div><div class="cara arriba"></div><div class="cara abajo"></div></div><figcaption><b>${n}</b></figcaption></figure>`).join("");
+// Abierto: cara de dentro (pies en la delantera, caballo y créditos en la trasera) y las dos caras de cada solapa.
+document.getElementById("escena").innerHTML = LIBROS.map(([v, n]) => {
+  const c = (cls, f, extra = "") => `<div class="cara ${cls}" style="background-image:url(../libros/${v}/${f}.jpg?v=1)">${extra}</div>`, oro = '<div class="gold"><i></i></div>';
+  return `<figure><div class="libro">` +
+    `<div class="tapa del">${c("delante", "foto", oro)}${c("gira", "dentro_delante")}<div class="solapa">${c("", "solapa_delantera_fuera")}${c("gira", "solapa_delantera_dentro")}</div></div>` +
+    `<div class="tapa tra">${c("detras", "contra")}${c("", "dentro_trasera")}<div class="solapa">${c("", "solapa_trasera_dentro")}${c("gira", "solapa_trasera_fuera")}</div></div>` +
+    `<div class="cara pag p1"></div><div class="cara pag p68"></div>${c("lomo", "lomo", oro)}<div class="cara canto"></div><div class="cara arriba"></div><div class="cara abajo"></div></div><figcaption><b>${n}</b></figcaption></figure>`;
+}).join("");
+// Cerrado / Abierto: abre o cierra tapas y solapas de los dos libros a la vez
+for (const [id, ab] of [["cerrado", false], ["abierto", true]]) document.getElementById(id).onclick = () => {
+  document.body.classList.toggle("abierto", ab);
+  document.getElementById("cerrado").classList.toggle("on", !ab); document.getElementById("abierto").classList.toggle("on", ab);
+  dispatchEvent(new Event("resize"));  // el carrusel del móvil recoloca con el nuevo tamaño
+};
 const libros = [...document.querySelectorAll(".libro")];
 // Cada libro va por su cuenta: se inclina hacia el ratón solo si pasas cerca; arrastrando con clic (o el dedo) lo giras entero
 // y se queda en esa posición (doble clic lo vuelve de frente). Todo suavizado.
