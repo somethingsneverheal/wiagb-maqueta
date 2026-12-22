@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WHO IS A GOOD BOY ? · pósters final">
-<meta property="og:description" content="Los 8 pósters: ajuste de Jeric + doble espacio y ajuste de Jeric.">
+<meta property="og:description" content="Los dos pósters aprobados (combinación 02, p27 y p38) con el título final.">
 <meta property="og:url" content="https://somethingsneverheal.github.io/wiagb-maqueta/posters_final/">
 <meta property="og:image" content="https://somethingsneverheal.github.io/wiagb-maqueta/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -20,13 +20,11 @@
   body { margin: 0; background: #000; color: #bbb; font: 12px/1.4 Helvetica, Arial, sans-serif; padding: 84px 20px 150px;
          user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   @media (max-width: 760px) { body { padding: 96px 10px 150px; } }
-  /* los 8 pósters A3 apaisados, en el orden de la hoja del 30/11; columnas según el slider (ver cuadricula() abajo) */
+  /* los dos pósters aprobados (combinación 02, 16/12), A3 apaisados; columnas según el slider (ver cuadricula() abajo) */
   #grid { display: grid; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); gap: var(--g, 14px); max-width: var(--mw, 1800px); margin: 0 auto; }
-  /* las dos versiones del título una encima de otra: cambiar es instantáneo y el scroll no se mueve */
-  .p { position: relative; aspect-ratio: 2000 / 1414; background: #141210; cursor: pointer; }
-  .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; visibility: hidden; }
-  body[data-v="h"] img.h, body[data-v="j"] img.j { visibility: visible; }
-  /* barra fija abajo, la de Pósters: columnas, flechas y versión que se ve */
+  .p { position: relative; aspect-ratio: 2000 / 1414; background: #141210; }
+  .p img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
+  /* barra fija abajo, la de Pósters: columnas */
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px; align-items: center;
          padding: 22px 10px 16px; background: linear-gradient(transparent, #000 35%); }
   .fila { display: flex; gap: 18px; align-items: center; }
@@ -39,37 +37,18 @@
   #ley b { display: block; color: #d8b45a; font-weight: normal; font-size: 14px; margin-bottom: 3px; }
 </style>
 </head>
-<body data-v="j">
+<body>
 <div id="grid"></div>
-<div class="bar"><div id="cols">COLUMNAS <input id="rango" type="range" min="1" max="6" step="1"> <b id="nc"></b></div>
-<div class="fila"><button id="prev">←</button><div id="ley"></div><button id="next">→</button></div></div>
+<div class="bar"><div id="cols">COLUMNAS <input id="rango" type="range" min="1" max="2" step="1"> <b id="nc"></b></div></div>
 <script>
-// h/ = ajuste de Jeric + doble espacio, p/ = ajuste de Jeric; se cargan las 16 desde el principio
-const FOTOS = ["01", "10", "20", "19", "02", "04", "06", "11"];
+// los dos pósters aprobados, combinación 02 (16/12): p27 (Bassvictim) y p38, con el título final y el texto
+const FOTOS = ["27", "38"];
 const grid = document.getElementById("grid");
 grid.innerHTML = FOTOS.map(n =>
-  `<div class="p"><img class="h" src="h/${n}.jpg" alt="Póster ${n}, ajuste de Jeric + doble espacio" draggable="false"><img class="j" src="p/${n}.jpg" alt="Póster ${n}, ajuste de Jeric" draggable="false"></div>`).join("");
-const VERS = [["h", "Ajuste de Jeric + doble espacio"], ["j", "Ajuste de Jeric"]];
-let i = 1;
-function render() {
-  document.body.dataset.v = VERS[i][0];
-  document.getElementById("ley").innerHTML = `<b>${VERS[i][1]}</b><span>${i + 1} de ${VERS.length}</span>`;
-}
-const mover = d => { i = (i + d + VERS.length) % VERS.length; render(); };
-document.getElementById("prev").onclick = () => mover(-1);
-document.getElementById("next").onclick = () => mover(1);
-addEventListener("keydown", e => { if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
-grid.addEventListener("click", e => { if (e.target.closest(".p")) mover(1); });
-// deslizar a los lados también cambia (en vertical se sigue pudiendo bajar por la cuadrícula)
-let x0 = null, y0 = 0;
-addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-addEventListener("touchend", e => {
-  if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1);
-});
+  `<div class="p"><img src="p/${n}.jpg" alt="Póster p${n}" draggable="false"></div>`).join("");
 // columnas con el slider, igual que Pósters (1 a 5; en móvil hasta 4; el último paso encuadra todos en la pantalla). Si 8 no se reparte justo, se quitan los últimos para que no quede ninguno suelto
 const rango = document.getElementById("rango");
-rango.max = innerWidth < 760 ? 4 : 5;
+rango.max = 2;
 let c = Math.min(+localStorage.getItem("wiagb_posters_final_cols") || (innerWidth < 760 ? 1 : 2), +rango.max);
 rango.value = c;
 function cuadricula() {
@@ -85,7 +64,6 @@ rango.addEventListener("input", () => { if (+rango.value === c) return; c = +ran
 addEventListener("resize", cuadricula);
 cuadricula();
 for (const ev of ["contextmenu", "dragstart"]) addEventListener(ev, e => e.preventDefault());
-render();
 </script>
 <script src="../nav.js?v=6"></script>
 </body>
