@@ -48,7 +48,7 @@
   /* título en stamping dorado con relieve: sombra abajo, brillo arriba, reflejo lento */
   .gold { position: absolute; inset: 0; pointer-events: none;
           filter: drop-shadow(0 1.2px .6px rgba(0,0,0,.75)) drop-shadow(0 -.6px 0 rgba(255,240,190,.55)); }
-  .gold i { position: absolute; inset: 0; -webkit-mask: url(p/titulo_v4.png?v=1) center/100% 100%; mask: url(p/titulo_v4.png?v=1) center/100% 100%;
+  .gold i { position: absolute; inset: 0; -webkit-mask: url(p/titulo_v8.png?v=1) center/100% 100%; mask: url(p/titulo_v8.png?v=1) center/100% 100%;
             background: linear-gradient(115deg, #6e4f17 0%, #b8892f 22%, #f6e3a1 45%, #c99a3c 57%, #7a5a1c 80%, #c4963d 100%);
             background-size: 100% 300%; animation: brillo 6s ease-in-out infinite alternate; }
   @keyframes brillo { from { background-position: 0 0; } to { background-position: 0 100%; } }
@@ -67,8 +67,8 @@
 </div>
 <div class="hint"><span id="como">CLIC EN LA PÁGINA O FLECHAS DEL TECLADO</span> · 68 PÁGINAS · 235 × 335 MM · SOLAPAS 210 MM · LOMO 6 MM</div>
 <script>
-const P = n => `p/${n}.jpg?v=2`;
-const C = n => `p/${n}.jpg?v=4`;  // cubierta V4 de Jeric (14/12)
+const P = n => `p/${n}.jpg?v=3`;  // interior V8 definitivo (22/12)
+const C = n => `p/${n}.jpg?v=8`;  // cubierta V8 definitiva de Jeric (22/12)
 const book = document.getElementById("book");
 const TILT = "rotateX(14deg) ";
 const BACK = " translateX(100%) rotateY(180deg)"; // la cara trasera ocupa el mismo sitio, girada
